@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DNAマイクロアレイ説明図</title>
-<meta name="claude:search" content="高校生物の授業用の、DNAマイクロアレイの仕組みを示す説明図。基板(チップ)からスポット、1つのスポットの中のプローブへと順に拡大していく図と、1つの遺伝子を複数のスポットで調べること、スポットにプローブを混ぜない理由、二色比較の読み方を図で示す。理科の教材図、図解プリントのような見た目。">
+<meta name="claude:search" content="高校生物の授業用の、DNAマイクロアレイの仕組みを示す説明図。基板(チップ)からスポット、1つのスポットの中のプローブへと順に拡大していく図と、1つの遺伝子を複数のスポットで調べること、スポットにプローブを混ぜない理由、二色比較の読み方、がん組織と正常組織を比べる6つの手順を図で示す。理科の教材図、図解プリントのような見た目。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Serif+JP:wght@400;600&display=swap">
 <style>
@@ -141,8 +141,19 @@ footer{max-width:1240px;margin:36px auto 40px;padding:14px 20px 0;color:var(--su
 </svg>
 <figcaption>赤(シアニン5)と緑(シアニン3)で標識した2つの検体が、同じ1種類のプローブに奪い合うように結合する。光の色の比率から、どちらの組織でその遺伝子が多く働いているかが一度にわかる。</figcaption>
 </figure>
+
+<figure>
+<h2>がん組織と正常組織を比べる手順(乳がんの例)</h2>
+<svg viewBox="0 0 1200 480" role="img" aria-label="がん組織と正常組織からmRNAを取り出し、逆転写で赤と緑の色素を付け、同じ量を混ぜて1枚のチップに流し、2種類のレーザーで読み取り、スポットごとに赤÷緑を計算して、候補の遺伝子を別の方法で確かめる">
+<line x1="400" y1="10" x2="400" y2="470" stroke="#d9dde3"/>
+<line x1="800" y1="10" x2="800" y2="470" stroke="#d9dde3"/>
+<line x1="10" y1="240" x2="1190" y2="240" stroke="#d9dde3"/>
+<g id="flow"></g>
+</svg>
+<figcaption>1人分だけでは偶然の差が混ざるので、何十人分も測り、くり返し差が出る遺伝子だけを統計的に選ぶ。乳がんの一部では HER2 という遺伝子が強く働いており、このタイプには HER2 をねらった薬(分子標的薬)が使われる。一色式のチップでは、がんと正常を別々のチップで測り、明るさを後から比べる。</figcaption>
+</figure>
 </main>
-<footer>数値は代表的な市販品(Affymetrix社 Human Genome U133 Plus 2.0)の例。図は模式図で、大きさや本数の比率は実際とは異なる。</footer>
+<footer>数値は代表的な市販品(Affymetrix社 Human Genome U133 Plus 2.0)の例。手順の表の明るさは説明用の例。図は模式図で、大きさや本数の比率は実際とは異なる。</footer>
 
 <script>
 {
@@ -166,6 +177,61 @@ const lab=(cx,ls)=>ls.map((l,k)=>`<text x="${cx-45+15*k}" y="94" text-anchor="mi
 document.getElementById('mix').innerHTML=bars(140,one)+lab(140,Array(7).fill('A'))+bars(420,mixed)+lab(420,['A','B','C','A','C','B','A']);
 const tw=['r','g','r','r','g','r','g'];
 document.getElementById('two').innerHTML=tw.map((t,k)=>{const x=445+32*k;return `<rect x="${x}" y="130" width="10" height="66" class="pru"/><line x1="${x+16}" y1="100" x2="${x+16}" y2="192" class="sk" stroke-width="2.5" opacity=".75"/><circle cx="${x+16}" cy="92" r="6" fill="${t=='r'?'#e53935':'#1f9d55'}" filter="url(#glow3)"/>`}).join('');
+}
+</script>
+<script>
+{
+const R='#e53935',GN='#1f9d55',Y='#f0b400',CAR='#c1121f';
+const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${s}</text>`;
+const arrow=(x1,y,x2)=>`<line x1="${x1}" y1="${y}" x2="${x2-8}" y2="${y}" class="sk" stroke-width="2"/><polygon points="${x2},${y} ${x2-10},${y-6} ${x2-10},${y+6}" fill="currentColor"/>`;
+const tube=(x,y,inner)=>`<path d="M${x} ${y}v36a14 14 0 0 0 28 0v-36" fill="#fff" class="sk" stroke-width="1.5"/>${inner}`;
+const wave=(x,y)=>`<path d="M${x} ${y}q3-5 6 0t6 0t6 0" class="sk" stroke-width="1.4"/>`;
+const head=(ox,oy,n,t)=>`<circle cx="${ox+26}" cy="${oy+28}" r="15" fill="${CAR}"/>`+T(ox+26,oy+33,n,'text-anchor="middle" font-size="15" font-weight="600" style="fill:#fff"')+T(ox+50,oy+34,t,'font-size="17" font-weight="600"');
+const cap=(ox,oy,s)=>T(ox+200,oy+224,s,'text-anchor="middle" font-size="13.5" class="sub"');
+const S=[
+(ox,oy)=>head(ox,oy,1,'組織からmRNAを取り出す')
+ +`<ellipse cx="${ox+80}" cy="${oy+88}" rx="44" ry="24" fill="#f6c9cc" stroke="${CAR}"/>`+T(ox+80,oy+93,'がん組織','text-anchor="middle" font-size="13"')
+ +`<ellipse cx="${ox+80}" cy="${oy+158}" rx="44" ry="24" fill="#f8e6d6" stroke="#b08a6a"/>`+T(ox+80,oy+163,'正常組織','text-anchor="middle" font-size="13"')
+ +arrow(ox+132,oy+88,ox+196)+arrow(ox+132,oy+158,ox+196)
+ +tube(ox+206,oy+66,wave(ox+211,oy+84)+wave(ox+211,oy+96))
+ +tube(ox+206,oy+136,wave(ox+211,oy+154)+wave(ox+211,oy+166))
+ +T(ox+248,oy+93,'mRNA','font-size="13"')+T(ox+248,oy+163,'mRNA','font-size="13"')
+ +cap(ox,oy,'同じ患者のがんと正常から、全部のmRNAを取り出す'),
+(ox,oy)=>head(ox,oy,2,'逆転写しながら色を付ける')
+ +T(ox+30,oy+93,'がん由来','font-size="13"')+T(ox+30,oy+163,'正常由来','font-size="13"')
+ +[0,1,2,3].map(i=>{const x=ox+110+64*i;return `<line x1="${x}" y1="${oy+88}" x2="${x+40}" y2="${oy+88}" class="sk" stroke-width="2.5"/><circle cx="${x+46}" cy="${oy+88}" r="6" fill="${R}"/><line x1="${x}" y1="${oy+158}" x2="${x+40}" y2="${oy+158}" class="sk" stroke-width="2.5"/><circle cx="${x+46}" cy="${oy+158}" r="6" fill="${GN}"/>`}).join('')
+ +T(ox+370,oy+118,'赤(シアニン5)','text-anchor="end" font-size="12" style="fill:'+R+'"')+T(ox+370,oy+188,'緑(シアニン3)','text-anchor="end" font-size="12" style="fill:'+GN+'"')
+ +cap(ox,oy,'逆転写でDNA(cDNA)に写し、色素を組み込む'),
+(ox,oy)=>head(ox,oy,3,'混ぜて1枚のチップに流す')
+ +tube(ox+50,oy+80,[0,1,2,3,4,5].map(i=>`<circle cx="${ox+57+(i%2)*14}" cy="${oy+92+Math.floor(i/2)*14}" r="5" fill="${i%2?GN:R}"/>`).join(''))
+ +T(ox+64,oy+160,'同じ量ずつ','text-anchor="middle" font-size="12"')
+ +arrow(ox+96,oy+110,ox+176)
+ +`<rect x="${ox+186}" y="${oy+66}" width="180" height="96" rx="4" class="chip"/>`
+ +[...Array(15)].map((_,i)=>`<circle cx="${ox+206+35*(i%5)}" cy="${oy+86+28*Math.floor(i/5)}" r="8" fill="#fff" stroke="#c9d0d9"/>`).join('')
+ +T(ox+276,oy+184,'一晩、一定の温度 → 洗う','text-anchor="middle" font-size="12"')
+ +cap(ox,oy,'同じプローブに赤と緑が奪い合うように結合する'),
+(ox,oy)=>head(ox,oy,4,'2種類のレーザーで読む'),
+(ox,oy)=>head(ox,oy,5,'スポットごとに 赤÷緑')
+ +T(ox+24,oy+70,'遺伝子','font-size="12" class="sub"')+T(ox+140,oy+70,'赤','text-anchor="end" font-size="12" class="sub"')+T(ox+192,oy+70,'緑','text-anchor="end" font-size="12" class="sub"')+T(ox+258,oy+70,'赤÷緑','text-anchor="end" font-size="12" class="sub"')+T(ox+278,oy+70,'判定','font-size="12" class="sub"')
+ +`<line x1="${ox+20}" y1="${oy+78}" x2="${ox+380}" y2="${oy+78}" stroke="#d9dde3"/>`
+ +[['A',800,200,'4',R,'がんで多い'],['B',300,300,'1',Y,'差なし'],['C',100,500,'0.2',GN,'がんで少ない']].map((r,i)=>{const y=oy+104+30*i;return `<circle cx="${ox+30}" cy="${y-5}" r="7" fill="${r[4]}"/>`+T(ox+44,y,'遺伝子'+r[0],'font-size="14"')+T(ox+140,y,r[1],'text-anchor="end" font-size="14"')+T(ox+192,y,r[2],'text-anchor="end" font-size="14"')+T(ox+258,y,r[3],'text-anchor="end" font-size="15" font-weight="600"')+T(ox+278,y,r[5],'font-size="14" font-weight="600"'+(i==1?' style="fill:#9a6b00"':` style="fill:${r[4]}"`))}).join('')
+ +T(ox+200,oy+196,'2倍以上 → がんで活発/1/2以下 → 働きが落ちる','text-anchor="middle" font-size="12.5"')
+ +cap(ox,oy,'色素のくせを補正し、何十人分で確かめる'),
+(ox,oy)=>head(ox,oy,6,'別の方法で確かめる')
+ +`<rect x="${ox+24}" y="${oy+64}" width="352" height="54" rx="6" fill="#f5f7fa" stroke="#d9dde3"/>`+T(ox+40,oy+87,'定量PCR','font-size="15" font-weight="600"')+T(ox+40,oy+108,'mRNAの量を測り直す','font-size="13"')
+ +`<rect x="${ox+24}" y="${oy+130}" width="352" height="54" rx="6" fill="#f5f7fa" stroke="#d9dde3"/>`+T(ox+40,oy+153,'組織を染める','font-size="15" font-weight="600"')+T(ox+40,oy+174,'タンパク質が実際に増えているか','font-size="13"')
+ +cap(ox,oy,'mRNAの量とタンパク質の量は別なので確認する')
+];
+/* 手順4:赤と緑の画像を重ねる */
+const P=[[.9,.2],[.3,.3],[.1,.8],[.7,.6],[.2,.9],[.8,.1],[.5,.5],[.1,.2],[.6,.2],[.4,.4],[.2,.6],[.9,.8],[.3,.9],[.7,.3],[.15,.15],[.5,.9]];
+const img=(x,y,f)=>`<rect x="${x}" y="${y}" width="92" height="92" fill="#fff" stroke="#c9d0d9"/>`+P.map(([r,g],i)=>{const c=f(r,g);return `<circle cx="${x+14+21*(i%4)}" cy="${y+14+21*Math.floor(i/4)}" r="8" fill="${c[0]}" fill-opacity="${.08+.92*c[1]}" stroke="#c9d0d9" stroke-width=".6"/>`}).join('');
+const mix=(r,g)=>{const q=r/(r+g);return [q>.65?R:q<.35?GN:Y,Math.max(r,g)]};
+S[3]=(ox,oy)=>head(ox,oy,4,'2種類のレーザーで読む')
+ +img(ox+16,oy+64,(r,g)=>[R,r])+T(ox+124,oy+116,'+','text-anchor="middle" font-size="22"')+img(ox+138,oy+64,(r,g)=>[GN,g])
+ +arrow(ox+236,oy+110,ox+272)+img(ox+284,oy+64,mix)
+ +T(ox+62,oy+176,'赤の明るさ','text-anchor="middle" font-size="12"')+T(ox+184,oy+176,'緑の明るさ','text-anchor="middle" font-size="12"')+T(ox+330,oy+176,'重ねた画像','text-anchor="middle" font-size="12"')
+ +cap(ox,oy,'赤用・緑用で別々に読み、2枚の画像を重ねる');
+document.getElementById('flow').innerHTML=S.map((f,i)=>f(400*(i%3),240*Math.floor(i/3))).join('');
 }
 </script>
 </body>
